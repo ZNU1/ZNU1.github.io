@@ -269,7 +269,7 @@ button.btn:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
     <div class="wrap">
       <h2>프로젝트</h2>
 
-      <article class="pj night rv">
+      <article class="pj night rv" id="zipy">
         <div class="pjtop">
           <div>
             <span class="badge">대표 프로젝트</span>
@@ -312,7 +312,7 @@ button.btn:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
         </div>
       </article>
 
-      <article class="pj rv">
+      <article class="pj rv" id="invest">
         <div class="pjtop">
           <div>
             <h3>AI 스타트업 투자평가 Agent</h3>
@@ -354,7 +354,7 @@ button.btn:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
         </div>
       </article>
 
-      <article class="pj rv">
+      <article class="pj rv" id="mieum">
         <div class="pjtop">
           <div>
             <h3>ㅁ(미음) 밈 검색 서비스</h3>
@@ -397,7 +397,7 @@ button.btn:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
         </div>
       </article>
 
-      <article class="pj rv">
+      <article class="pj rv" id="ess">
         <div class="pjtop">
           <div>
             <h3>ESS 배터리 수명 예측</h3>
@@ -558,6 +558,17 @@ button.btn:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
       panel.inert = !open;
     });
   });
+
+  /* 주소 끝에 #zipy 처럼 프로젝트가 지정돼 있으면 그 카드를 펼쳐서 보여 준다 */
+  function openFromHash(){
+    var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (!el || !el.classList.contains('pj')) return;
+    el.classList.add('seen');
+    if (!el.classList.contains('open')) el.querySelector('.more').click();
+    el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
 
   /* 경력: 줄을 누르면 세부 내용이 펼쳐진다 */
   [].forEach.call(document.querySelectorAll('.cvr'), function(row){
