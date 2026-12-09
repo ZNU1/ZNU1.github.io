@@ -565,7 +565,10 @@ button.btn:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
     if (!el || !el.classList.contains('pj')) return;
     el.classList.add('seen');
     if (!el.classList.contains('open')) el.querySelector('.more').click();
-    el.scrollIntoView();
+    function go(){ el.scrollIntoView({ behavior: 'instant', block: 'start' }); }
+    go(); setTimeout(go, 700);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
+    if (document.readyState !== 'complete') window.addEventListener('load', go, { once: true });
   }
   window.addEventListener('hashchange', openFromHash);
   openFromHash();
